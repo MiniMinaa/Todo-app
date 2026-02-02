@@ -11,8 +11,8 @@ let todos: Todo[] = [];
 
 // Create readline interface
 const rl = readline.createInterface({
-  input: process.stdin,
-  output: process.stdout,
+  input: process.stdin, // listens to what we do
+  output: process.stdout, //shows messages on the screen
 });
 
 // Add a new todo
@@ -37,7 +37,7 @@ const addTodo = (): void => {
 const listTodos = (): void => {
   console.clear();
   console.log("\n=== Todo List App ===");
-  console.log("Commands: add, list, remove, exit\n");
+  console.log("Commands: add, list, remove, clear, exit\n");
 
   if (todos.length === 0) {
     console.log("No todos yet!\n");
@@ -74,6 +74,22 @@ const removeTodo = (): void => {
   });
 };
 
+
+//clear all command todo
+
+const clearTodos = (): void => { //I created a new function called clearTodos
+rl.question("are you sure you want to delete? (y\n): ", // here it asks the user for confirmation before deleting so we dont lose data
+    (answer: string) => {
+        if (answer.trim().toLowerCase() === "y"){ // anything other than y cancels the opertaion, trim = avoid if user types spaces, toLowerCase = so the command works of upper or lowercase input
+            todos = []; // I stored todos in array this clears the array
+            console.log("todos cleared\n");
+        } else { //i'm using else so the user gets feedback when the operation is cancelled
+            console.log("clear cancelled\n");
+        }
+        showMenu();
+    });
+};
+
 // Handle command logic
 const handleCommand = (command: string): void => {
   switch (command.trim().toLowerCase()) {
@@ -86,6 +102,9 @@ const handleCommand = (command: string): void => {
     case "remove":
       removeTodo();
       break;
+    case "clear": //then I added the clear command to the main command handler so the program knows what to do when the user types clear
+        clearTodos();
+        break;
     case "exit":
       console.log("Goodbye!");
       rl.close();
@@ -98,9 +117,9 @@ const handleCommand = (command: string): void => {
 
 // Show menu and handle commands
 const showMenu = (): void => {
-  console.clear();
+  //console.clear(); maybe i could delete this instead of settimeout
   console.log("\n=== Todo List App ===");
-  console.log("Commands: add, list, remove, exit\n");
+  console.log("Commands: add, list, remove, clear, exit\n");
   process.stdout.write("> ");
   rl.question("", (command: string) => {
     handleCommand(command);
@@ -109,5 +128,5 @@ const showMenu = (): void => {
 
 // Start the app
 console.log("\n=== Todo List App ===");
-console.log("Commands: add, list, remove, exit\n");
+console.log("Commands: add, list, remove, clear, exit\n");
 showMenu();
